@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI intake for Procurement — Tamar Somech</title>
+<link rel="icon" type="image/svg+xml" href="images/4ae204593c0d47241592eb73ad79a6c9.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&amp;family=Host+Grotesk:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111111;text-underline-offset:4px}a:hover{color:#444444}
+a:focus-visible,button:focus-visible{outline:2px solid #111111;outline-offset:3px}
+.m{font-family:'Host Grotesk',sans-serif;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:none;color:#6B6B6B}
+.sec{max-width:1280px;margin:0 auto;padding:128px 48px 0;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:24px 48px}
+.lab{flex:1 1 180px;max-width:220px;padding-top:10px}
+.body{flex:999 1 560px;min-width:0;max-width:62ch;font-size:20px;line-height:1.55;display:grid;gap:24px}
+.body p{margin:0}
+.h2{margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:48px;line-height:1.05;letter-spacing:-.02em}
+.fr{max-width:1280px;margin:56px auto 0;padding:0 48px;box-sizing:border-box}
+.pan{background:#F2F2F2;border-radius:12px;padding:clamp(16px,3.5vw,48px)}
+.pan img,.pan video{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 2px rgba(17,17,17,.08),0 12px 32px rgba(17,17,17,.10)}
+.cap{margin:16px 0 0;max-width:68ch;font-size:16px;line-height:1.5;color:#333333}
+.cap b{font-weight:600;color:#111111}
+.mt{font-family:'Host Grotesk',sans-serif;font-size:12px;line-height:1.6;letter-spacing:.08em;text-transform:none;color:#6B6B6B;margin:10px 0 0}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:500 16px 'Host Grotesk',sans-serif;color:#111111;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.zb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px}.zb img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.zb:hover img{transform:scale(1.012)}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}@keyframes lbImg{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+body{-webkit-text-size-adjust:100%}
+header,section,figure,.fr,.w,.sec{padding-left:20px!important;padding-right:20px!important}
+header{padding-top:12px!important;padding-bottom:12px!important}
+header>a{font-size:0!important;gap:0!important}
+header nav{gap:14px!important;flex-wrap:nowrap!important}
+header nav a{font-size:12px!important;letter-spacing:.06em!important;white-space:nowrap}
+header{flex-wrap:nowrap!important}
+.mpt,.sec{padding-top:72px!important}
+.mpl{padding-top:96px!important}
+.mph{padding-top:40px!important}
+.mg{grid-template-columns:minmax(0,1fr)!important;row-gap:20px!important}
+.mb{border-left:0!important;padding-left:0!important;border-top:1px solid #E2E2E2!important;padding-top:16px!important}
+div:has(> div.mb){border-top:0!important;column-gap:16px!important}
+div:has(> div.mb) > div{border-top:1px solid #E2E2E2!important;padding-top:16px!important;padding-left:0!important;padding-right:0!important;border-left:0!important}
+.zg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+nav.lab{display:none!important}
+.lab{max-width:none!important;flex-basis:100%!important}
+.sec{gap:12px!important}
+.body{font-size:18px!important}
+.h2{font-size:34px!important}
+.mh2l{font-size:48px!important}
+.mh2m{font-size:40px!important}
+.msub{font-size:20px!important;margin-left:0!important}
+.mlead{font-size:28px!important}
+.mstat{font-size:36px!important}
+.pan{padding:14px!important}
+.mfr{margin-top:40px!important}
+blockquote{padding:20px!important}
+blockquote p{font-size:18px!important}
+}
+
+/* letter drop + hop headline (jackandjill.ai-inspired) */
+.jw{white-space:nowrap}.js{display:inline-block;width:.26em}
+.jl{display:inline-block;opacity:0;animation:jlIn .72s cubic-bezier(.4,0,.2,1) calc(90ms + var(--i) * 14ms) both}
+.jl[data-mg]{animation-name:jlMg}
+.jl>span{display:inline-block}
+@keyframes jlIn{0%{opacity:0;transform:translateY(-.12em)}100%{opacity:1;transform:none}}
+@keyframes jlMg{0%{opacity:0;transform:translateY(-.12em);color:var(--c)}58%{opacity:1;transform:none;color:var(--c)}100%{opacity:1;transform:none}}
+h1:hover .jl>span{animation:jlHop .62s cubic-bezier(.4,0,.2,1) var(--h) both}
+h1:hover .jl[data-mg]>span{animation-name:jlHopMg}
+@keyframes jlHop{0%{transform:none}42%{transform:translateY(calc(-.14em / var(--m)))}100%{transform:none}}
+@keyframes jlHopMg{0%{transform:none}42%{transform:translateY(calc(-.14em / var(--m)));color:var(--c)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce){.jl,.jl>span{animation:none!important;opacity:1}}
+
+/* labels: Host Grotesk, sentence case, no tracking (replaces the uppercase mono) */
+.m,.mt,header nav,header nav a,header>a{font-family:'Host Grotesk',sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.m{font-size:14px!important;font-weight:500!important}
+.mt{font-size:14px!important;font-weight:400!important;line-height:1.45!important}
+header>a,header nav a{font-size:15px!important;font-weight:500!important;color:#111111!important}
+@media (max-width:760px){header nav a{font-size:14px!important}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div style="background:#FFFFFF;color:#111111;font-family:'Host Grotesk',sans-serif;padding-bottom:96px">
+
+<div style="position:sticky;top:0;z-index:40;background:#FFFFFF;border-bottom:1px solid #EDEDED">
+<header style="max-width:1280px;margin:0 auto;padding:24px 48px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
+<a href="index.html" aria-label="Tamar Somech, home" class="m" style="color:#111111;text-decoration:none;display:flex;align-items:center;gap:12px;min-height:44px"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true" style="flex:none;display:block"><rect width="40" height="40" rx="11" fill="#111111"></rect><text x="20" y="27.5" text-anchor="middle" fill="#FAFAFA" style="font-family:'Funnel Display',sans-serif;font-weight:800;font-size:21px;letter-spacing:-1px">ts</text></svg>Tamar Somech</a>
+<nav class="m" style="display:flex;gap:28px;flex-wrap:wrap"><a href="index.html#work" style="color:#111111;text-decoration:none;display:flex;align-items:center;min-height:44px">← All work</a><a href="index.html#about" style="color:#111111;text-decoration:none;display:flex;align-items:center;min-height:44px">About</a><a href="https://drive.google.com/file/d/1yxjJxiYa61YVdGaNOABf49RJKbBwXJsD/view?usp=sharing" target="_blank" rel="noopener" style="color:#111111;text-decoration:none;display:flex;align-items:center;min-height:44px">View CV</a></nav>
+</header>
+</div>
+
+<section class="mph" style="max-width:1280px;margin:0 auto;padding:88px 48px 0;box-sizing:border-box">
+<p class="m" style="margin:0 0 36px">Case study 01 · Tipalti · B2B fintech · Q4 2026</p>
+<h1 style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.022em" aria-label="Agentic AI intake."><span class="jw"><span class="jl" style="--i:0;--m:1.14;--h:9ms;--c:#2D5BFF" data-mg=""><span>A</span></span><span class="jl" style="--i:1;--m:0.58;--h:2ms"><span>g</span></span><span class="jl" style="--i:2;--m:1.11;--h:21ms;--c:#2D5BFF" data-mg=""><span>e</span></span><span class="jl" style="--i:3;--m:0.56;--h:28ms"><span>n</span></span><span class="jl" style="--i:4;--m:0.97;--h:35ms"><span>t</span></span><span class="jl" style="--i:5;--m:1.01;--h:16ms;--c:#2D5BFF" data-mg=""><span>i</span></span><span class="jl" style="--i:6;--m:0.56;--h:41ms"><span>c</span></span></span><span class="js"> </span><span class="jw"><span class="jl" style="--i:7;--m:0.64;--h:57ms;--c:#2D5BFF" data-mg=""><span>A</span></span><span class="jl" style="--i:8;--m:0.96;--h:35ms;--c:#2D5BFF" data-mg=""><span>I</span></span></span><br><span style="display:inline-block"><span class="jw"><span class="jl" style="--i:9;--m:0.68;--h:57ms"><span>i</span></span><span class="jl" style="--i:10;--m:0.98;--h:42ms"><span>n</span></span><span class="jl" style="--i:11;--m:0.83;--h:24ms;--c:#2D5BFF" data-mg=""><span>t</span></span><span class="jl" style="--i:12;--m:0.77;--h:1ms"><span>a</span></span><span class="jl" style="--i:13;--m:0.61;--h:44ms"><span>k</span></span><span class="jl" style="--i:14;--m:1.06;--h:43ms;--c:#2D5BFF" data-mg=""><span>e</span></span><span class="jl" style="--i:15;--m:0.73;--h:30ms"><span>.</span></span></span></span></h1>
+<p class="mlead" style="margin:40px 0 0;max-width:26ch;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,44px);line-height:1.08;letter-spacing:-.015em;color:#111111">Employees were editing 91% of AI-filled requests by hand.</p>
+<p class="msub" style="margin:20px 0 0;font-size:22px;line-height:1.4;max-width:46ch;color:#333333">I redesigned intake as an agent that reads the vendor’s quote, asks only what it can’t work out, and shows what it filled.</p>
+<div style="margin:72px 0 0;display:flex;flex-direction:row;flex-wrap:wrap;border-top:1px solid #E2E2E2">
+<div style="flex:1 1 0;min-width:150px;box-sizing:border-box;padding:20px 24px 0 0"><p class="m" style="margin:0">Role</p><p style="margin:8px 0 0;font-size:16px;line-height:1.45">Senior Product Designer. Led the competitor research, the agentic workshop and the agent’s conversation design</p></div>
+<div class="mb" style="flex:1 1 0;min-width:150px;box-sizing:border-box;padding:20px 24px 0;border-left:1px solid #E2E2E2"><p class="m" style="margin:0">Team</p><p style="margin:8px 0 0;font-size:16px;line-height:1.45">PM, engineering, and a product designer from the AI team</p></div>
+<div class="mb" style="flex:1 1 0;min-width:150px;box-sizing:border-box;padding:20px 24px 0;border-left:1px solid #E2E2E2"><p class="m" style="margin:0">Scope</p><p style="margin:8px 0 0;font-size:16px;line-height:1.45">Question cards, budget and policy flags, value sources, draft preview</p></div>
+<div class="mb" style="flex:1 1 0;min-width:150px;box-sizing:border-box;padding:20px 0 0 24px;border-left:1px solid #E2E2E2"><p class="m" style="margin:0">Status</p><p style="margin:8px 0 0;font-size:16px;line-height:1.45">Working prototype, pre-launch. Usability sessions next</p></div>
+</div>
+</section>
+
+<figure class="fr mfr" style="margin-top:72px">
+<div class="pan"><button type="button" class="zb" aria-label="View full size"><img src="images/ec780183869d4642ec0111d345f2c57f.jpg" alt="The New request form filled in by the Procurement Agent from the hotel’s offer: a banner flags EUR 320 over the Q4 Hotels budget with Marta Kowalski approving the overage, the offer PDF is attached as a supporting document, and the Tipalti AI chat beside it shows the draft card with the budget warning"></button></div>
+<figcaption class="cap"><b>From the quote to a filled draft:</b> the agent reads the hotel’s offer, fills the familiar request form, flags EUR 320 over budget and names who approves it. The chat stays beside it to change anything. From the working prototype, with sample data.</figcaption>
+</figure>
+
+<section class="sec" id="overview">
+<nav aria-label="Case study sections" class="lab m" style="display:grid;gap:2px">
+<a href="#overview" aria-current="true" style="color:#111111;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:36px"><span aria-hidden="true" style="width:6px;height:6px;background:#111111;border-radius:50%"></span>Overview</a>
+<a href="#problem" style="color:#6B6B6B;text-decoration:none;display:flex;align-items:center;min-height:36px">Problem</a>
+<a href="#process" style="color:#6B6B6B;text-decoration:none;display:flex;align-items:center;min-height:36px">Process</a>
+<a href="#solution" style="color:#6B6B6B;text-decoration:none;display:flex;align-items:center;min-height:36px">Solution</a>
+<a href="#decisions" style="color:#6B6B6B;text-decoration:none;display:flex;align-items:center;min-height:36px">Decisions</a>
+<a href="#validation" style="color:#6B6B6B;text-decoration:none;display:flex;align-items:center;min-height:36px">Validation</a>
+<a href="#vision" style="color:#6B6B6B;text-decoration:none;display:flex;align-items:center;min-height:36px">Vision</a>
+<a href="#impact" style="color:#6B6B6B;text-decoration:none;display:flex;align-items:center;min-height:36px">Impact</a>
+<a href="#learned" style="color:#6B6B6B;text-decoration:none;display:flex;align-items:center;min-height:36px">Reflection</a>
+</nav>
+<div class="body" style="max-width:58ch">
+<p class="m" style="margin:0 0 12px">Overview</p><p style="margin:0 0 20px;font-family:'Funnel Display',sans-serif;font-weight:700;font-size:26px;line-height:1.25;letter-spacing:-.01em">The problem wasn’t getting more people to use AI. It was leaving them less to fix.</p>
+<p>Tipalti is a B2B fintech company that automates finance operations for businesses. Its procurement product is where employees ask to buy things (a purchase request) and managers and finance sign off before money is committed. Starting a request meant a long form full of fields most requesters know little about, like the expense account, department and project. We already had AI in that form, and it wasn’t helping.</p>
+<p>I was a product designer on Intake AI, from the first workshop with my PM to the working prototype. I led the competitor research and the agentic workshop, and built the MVP prototypes. I designed the procurement conversation and everything it produces: what the agent asks and when, the question cards, the budget and policy flags, how it shows where each value came from, and the draft preview. The AI team’s designer owned the shared chat components that all of Tipalti AI uses.</p>
+<p>The shift was from a one-shot fill to an agent that reads the quote, asks only what it can’t work out, and leaves a person to confirm.</p>
+</div>
+</section>
+
+<section class="sec" id="problem">
+<div class="lab"><p class="m" style="margin:0">Problem</p></div>
+<div class="body">
+<h2 class="h2">A healthy number hid a broken experience</h2>
+<p>Only 12% of purchase requests start with AI, partly because some customers have it turned off. Those who use it mostly finish: 79% go on to submit. That looked like success, until we looked at what they submitted.</p>
+<p>91% of AI-created requests were edited by hand first, and they took longer to submit than requests made without AI. The AI read one line of text while requesters usually already had a quote, and it filled once, without asking, explaining or checking. Whatever it got wrong, the requester fixed alone.</p>
+<p>That cost twice. Requesters stopped trusting AI-filled fields and re-checked everything, and requests reached approvers incomplete or wrong, which meant back-and-forth with approvers and Finance.</p>
+</div>
+</section>
+
+<section aria-label="Evidence" style="max-width:1280px;margin:0 auto;padding:72px 48px 0;box-sizing:border-box">
+<div class="mg" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #111111">
+<div style="padding:24px 24px 0 0"><p class="mstat" style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:48px;line-height:1;letter-spacing:-.02em">12%</p><p class="mt">Of purchase requests start with AI</p></div>
+<div class="mb" style="padding:24px 24px 0;border-left:1px solid #E2E2E2"><p class="mstat" style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:48px;line-height:1;letter-spacing:-.02em">79%</p><p class="mt">Of AI-started requests get submitted</p></div>
+<div class="mb" style="padding:24px 24px 0;border-left:1px solid #E2E2E2"><p class="mstat" style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:48px;line-height:1;letter-spacing:-.02em">9%</p><p class="mt">Go through as the AI filled them. 91% are edited by hand</p></div>
+<div class="mb" style="padding:24px 0 0 24px;border-left:1px solid #E2E2E2"><p class="mstat" style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:48px;line-height:1;letter-spacing:-.02em">56</p><p class="mt">Customers asked to start a request from a document</p></div>
+</div>
+<p class="mt" style="margin-top:28px">Source: procurement product data (12%, 79%, 9%, time to submit) · Customer feedback tool (56 customers)</p>
+</section>
+
+<section class="sec" id="process">
+<div class="lab"><p class="m" style="margin:0">Process · Workshop</p></div>
+<div class="body">
+<h2 class="h2">Mapping the journey before designing the agent</h2>
+<p>Before any screens, I led an agentic workshop with my PM for our product and go-to-market teams. We mapped the pain stage by stage along three journeys: the requester’s, the approver’s and the procurement team’s. Then teams had 15 minutes to sketch the ideal agentic journey, and we prioritized capabilities per agent.</p>
+<p>Three agents came out of it: intake for requesters, decision for approvers, and procurement for the procurement team. The intake list put three things in the first milestone: create the request for me, turn a document into a request, and check policy and budget.</p>
+<p>Asking only what’s missing was ranked later. I pulled it into the first release, because without it the agent fills once and hopes, which is the problem we started with.</p>
+</div>
+</section>
+<figure class="fr mg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/4cca2c171022b76a702715191362741a.jpg" alt="The workshop board: pain-point sticky notes mapped under each stage of the requester and approver journeys" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap">Pain mapped stage by stage, before any solution. Participant names hidden.</figcaption></div>
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/b89b700ed12f90eeb807f258c1f7e634.jpg" alt="The intake agent’s capability table: Create the PR for me, Document to request and Policy plus budget check marked for the first milestone; Ask only what’s missing and others marked for later" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><b>The call:</b> “Ask only what’s missing” was ranked for a later milestone. I moved it into the first release.</figcaption></div>
+</figure>
+
+<section aria-label="What we heard and what it changed" style="max-width:1280px;margin:0 auto;padding:72px 48px 0;box-sizing:border-box">
+<p class="m" style="margin:0 0 20px">What we heard → what it changed</p>
+<div class="mg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<blockquote style="margin:0;background:#F5F5F5;border-radius:4px;padding:28px"><p style="margin:0;font-size:20px;line-height:1.45">“I already have a contract or quote with all the details, but I still need to type everything.”</p><p class="mt" style="margin-top:16px;color:#111111">→ Intake AI starts from the quote</p></blockquote>
+<blockquote style="margin:0;background:#F5F5F5;border-radius:4px;padding:28px"><p style="margin:0;font-size:20px;line-height:1.45">“How do I know which subsidiary, vendor and other fields to fill in?”</p><p class="mt" style="margin-top:16px;color:#111111">→ Fills from company context, asks only what’s missing</p></blockquote>
+<blockquote style="margin:0;background:#F5F5F5;border-radius:4px;padding:28px"><p style="margin:0;font-size:20px;line-height:1.45">“No visibility into who made the decision. Was it the AI, and the employee blindly accepted?”</p><p class="mt" style="margin-top:16px;color:#111111">→ The approver sees the AI’s reasoning</p></blockquote>
+<blockquote style="margin:0;background:#F5F5F5;border-radius:4px;padding:28px"><p style="margin:0;font-size:20px;line-height:1.45">“The AI can’t help beyond the first attempt.”</p><p class="mt" style="margin-top:16px;color:#111111">→ A conversation, with the form one click away</p></blockquote>
+</div>
+<p class="mt" style="margin-top:16px">Workshop participants, product and go-to-market teams</p>
+</section>
+
+<section class="sec">
+<div class="lab"><p class="m" style="margin:0">Who it’s for</p></div>
+<div class="body">
+<h2 class="h2">One request, two personas</h2>
+<p>The requester creates the request, but the approver decides whether it was good enough. A draft that’s fast to finish but hard to trust just moves the work downstream, so we designed for both.</p>
+</div>
+</section>
+<div class="fr mg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;border-top:1px solid #E2E2E2;padding-top:28px;margin-top:40px;max-width:1184px">
+<div><p class="m" style="margin:0">Requester</p><p style="margin:12px 0 0;font-size:18px;line-height:1.55">An employee who needs something for their team, not a finance person. Stuck on coding fields, unclear policy and budget, and requests returned after submit.</p><p style="margin:14px 0 0;font-size:18px;line-height:1.55"><b style="font-weight:600">So Intake AI</b> fills what it can, asks only the rest and flags problems before submit.</p></div>
+<div><p class="m" style="margin:0">Approver</p><p style="margin:12px 0 0;font-size:18px;line-height:1.55">Usually the budget owner. Wants to approve fast without losing control. Stuck without a live view of budget, on miscoded requests, and on missing context.</p><p style="margin:14px 0 0;font-size:18px;line-height:1.55"><b style="font-weight:600">So the request</b> arrives complete: the quote, the reason for any overage, and which values the AI filled.</p></div>
+</div>
+
+<section class="sec">
+<div class="lab"><p class="m" style="margin:0">Before</p></div>
+<div class="body"><h2 class="h2">Today: one prompt, one fill</h2><p>The employee types the need in one line and AI fills the form in one shot. No quote, no follow-up question, no trace of how a field was filled. Then they’re on their own in a long form.</p></div>
+</section>
+<figure class="fr mg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;background:#EDEDED"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/d38fc71dc64c1760f6b1a470c7b7d672.png" alt="Today’s New request page: a single prompt field with a Manually add purchase details link" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><span class="m">01</span> One line is the only input.</figcaption></div>
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;background:#EDEDED"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/da68f2e4882e7c30815d012e45b45694.png" alt="Today’s generated purchase form: vendor, title, type and requester filled by AI; good or service and amount left empty" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><span class="m">02</span> Gaps stay empty, with no sign of where filled values came from.</figcaption></div>
+</figure>
+
+<section class="sec" id="solution">
+<div class="lab"><p class="m" style="margin:0">Solution · Now</p></div>
+<div class="body">
+<h2 class="h2">How the conversation works</h2>
+<p>Priya books four hotel rooms and a meeting room for a client workshop in Brussels, starting from the hotel’s offer. Marta owns the budget the rooms are charged to.</p>
+<p>Intake AI starts where requesters already begin, on New request. AI is offered first and the manual form is always one click away. It asks only what it can’t infer, one question at a time, and flags budget and policy issues before submit.</p>
+</div>
+</section>
+<figure class="fr mg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;background:#DCE5FF"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/8e297f4c007715ac4e4d2ce4ed9346f7.png" alt="Intake AI: What do you want to purchase? One field with an attach button, and Fill in the form yourself" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><span class="m">01 · Start</span><br><b>Attach the quote, or skip to the form.</b> “Fill in the form yourself” sits under the field at every step.</figcaption></div>
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;background:#DCE5FF"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/227e0c134551dec8a0c34287809c976e.png" alt="Tipalti AI conversation: the agent’s playback after checking 7 sources, then Which Sam Patel is traveling, and Does Lea Martens need a room" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><span class="m">02 · Ask</span><br><b>Play back, then ask only the unknowns.</b> 7 sources checked; two questions, one at a time.</figcaption></div>
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;background:#DCE5FF"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/d69c2e020ad62ef89f942bebd7c33dcc.png" alt="The agent warns the booking goes EUR 320.00 over the Q4 Hotels budget, that she can still submit and Marta will review it, and asks why it can’t wait" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><span class="m">03 · Flag</span><br><b>A heads-up, not a block.</b> EUR 320 over budget; her reason becomes a comment for Marta.</figcaption></div>
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;background:#DCE5FF"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/945f0e390fb4796f186d3f6da36da7d1.jpg" alt="The approver’s view of the Brussels workshop request: a Tipalti AI review banner flagging EUR 320 over the Q4 Hotels budget with Priya’s reason, the request details, and Reject, Send back and Approve together" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><span class="m">04 · Approve</span><br><b>The approver checks, then decides.</b> An AI review banner sums up what was checked and links to the one field to confirm. Then Approve, Send back with a reason, or Reject, all in one bar.</figcaption></div>
+</figure>
+<p class="mt fr" style="margin-top:16px">Steps 01–03 from the working prototype, sample data. Step 04 from the final Approve request design, shown with the same sample request.</p>
+
+<section class="sec" id="decisions">
+<div class="lab"><p class="m" style="margin:0">Decisions</p></div>
+<div class="body" style="gap:0">
+<h2 class="h2" style="margin-bottom:32px">The calls behind the design</h2>
+<div style="border-top:1px solid #E2E2E2;padding:20px 0"><p class="m" style="margin:0 0 8px">01</p><p style="margin:0"><b style="font-weight:600">Start from the quote.</b> Requesters usually already have a quote, and 56 customers asked to start a request from a document. A prompt isn’t automatically faster than a form when the time goes into retyping details that are already on the quote.</p></div>
+<div style="border-top:1px solid #E2E2E2;padding:20px 0"><p class="m" style="margin:0 0 8px">02</p><p style="margin:0"><b style="font-weight:600">Ask, or pass it forward.</b> The agent asks the requester only what they’d know, like which of the two colleagues named Sam Patel is joining Priya’s trip. Finance details they wouldn’t know, it fills from past bookings and marks for the approver to confirm.</p></div>
+<div style="border-top:1px solid #E2E2E2;padding:20px 0"><p class="m" style="margin:0 0 8px">03</p><p style="margin:0"><b style="font-weight:600">Suggest, never auto-create.</b> AI is good enough to draft a request, but not to submit one unchecked. Every value comes with a reason.</p></div>
+<div style="border-top:1px solid #E2E2E2;padding:20px 0"><p class="m" style="margin:0 0 8px">04</p><p style="margin:0"><b style="font-weight:600">Two products, one front door.</b> Intake AI sat between two teams with different goals. From the procurement side, we wanted requesters to be able to opt out at the entry point and go straight to the form they know. The Tipalti AI vision was to embrace the agent, with the form only as a link inside the chat. We agreed on AI by default, starting from New request, with “Fill in the form yourself” visible at every step: the agent leads, but nobody is locked into it.</p></div>
+<div style="border-top:1px solid #E2E2E2;border-bottom:1px solid #E2E2E2;padding:20px 0"><p class="m" style="margin:0 0 8px">05 · Killed</p><p style="margin:0"><b style="font-weight:600">Agents in Slack and email.</b> I prototyped both, then scoped them out to keep the first release in the product. Email stays only as a source of quotes a person confirms.</p></div>
+</div>
+</section>
+
+<section class="sec" id="validation">
+<div class="lab"><p class="m" style="margin:0">Validation</p></div>
+<div class="body">
+<h2 class="h2">How we’ll know it worked</h2>
+<p>Nothing is with customers yet, so validation starts before launch. <b style="font-weight:600">Usability sessions</b> (planned): 8 moderated sessions with real requesters, testing a question they can’t answer, a wrong vendor, a changed date and recovering from a mistake.</p>
+</div>
+</section>
+<div class="fr" style="margin-top:40px">
+<div style="overflow-x:auto"><table style="width:100%;min-width:720px;border-collapse:collapse;font-size:16px;line-height:1.45;text-align:left">
+<thead><tr class="m"><th style="padding:12px 16px 12px 0;border-bottom:1px solid #111111;font-weight:500">Measure</th><th style="padding:12px 16px;border-bottom:1px solid #111111;font-weight:500">Today</th><th style="padding:12px 0 12px 16px;border-bottom:1px solid #111111;font-weight:500">Goal</th></tr></thead>
+<tbody>
+<tr><td style="padding:14px 16px 14px 0;border-bottom:1px solid #E2E2E2;font-weight:600">Time to submit</td><td style="padding:14px 16px;border-bottom:1px solid #E2E2E2">AI requests are slower than manual</td><td style="padding:14px 0 14px 16px;border-bottom:1px solid #E2E2E2">Faster than manual</td></tr>
+<tr><td style="padding:14px 16px 14px 0;border-bottom:1px solid #E2E2E2;font-weight:600">AI-filled fields kept</td><td style="padding:14px 16px;border-bottom:1px solid #E2E2E2">9% go through unchanged</td><td style="padding:14px 0 14px 16px;border-bottom:1px solid #E2E2E2">Most fields kept</td></tr>
+<tr><td style="padding:14px 16px 14px 0;border-bottom:1px solid #E2E2E2;font-weight:600">Abandonment</td><td style="padding:14px 16px;border-bottom:1px solid #E2E2E2">Not tracked</td><td style="padding:14px 0 14px 16px;border-bottom:1px solid #E2E2E2">Fewer people giving up midway</td></tr>
+<tr><td style="padding:14px 16px 14px 0;border-bottom:1px solid #E2E2E2;font-weight:600">Approved first time</td><td style="padding:14px 16px;border-bottom:1px solid #E2E2E2">Not tracked</td><td style="padding:14px 0 14px 16px;border-bottom:1px solid #E2E2E2">More AI-started requests approved with no return</td></tr>
+<tr><td style="padding:14px 16px 14px 0;border-bottom:1px solid #E2E2E2;font-weight:600">Requester time, end to end</td><td style="padding:14px 16px;border-bottom:1px solid #E2E2E2">Not tracked</td><td style="padding:14px 0 14px 16px;border-bottom:1px solid #E2E2E2">Less total time, including fixes after a return</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="fr" style="margin-top:40px">
+<div style="max-width:62ch;font-size:18px;line-height:1.55"><p style="margin:0"><b style="font-weight:600">Built to test, not to guess.</b> The open questions are built into the prototype as switchable variants, so each one goes in front of requesters before we commit.</p>
+<button type="button" class="more" id="moreBtn" aria-expanded="false">Show the variants we’re testing</button></div>
+<div id="moreBox" hidden>
+<div class="mg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px">
+<div><div class="pan"><button type="button" class="zb" aria-label="View full size"><img src="images/f57b809defc36e19a0a70f9c846f6602.jpg" alt="Question card: Which Sam Patel is traveling, 1 of 3, options UK London, US Chicago or Other, with Skip and Next"></button></div><figcaption class="cap"><b>Wizard:</b> shows how many questions are left and makes Skip obvious, but puts a form back in the chat.</figcaption></div>
+<div><div class="pan"><button type="button" class="zb" aria-label="View full size"><img src="images/4cf777109768179c78dddf0babd81a47.jpg" alt="Questions asked one at a time as messages with suggested answers"></button></div><figcaption class="cap"><b>One by one:</b> feels natural and allows typed answers, but hides how many are coming.</figcaption></div>
+<div><div class="pan"><button type="button" class="zb" aria-label="View full size"><img src="images/2c182af5b4a055a7d1f099c8046d7c5b.jpg" alt="The draft opens read-only beside the chat with Edit in form and Submit request"></button></div><figcaption class="cap"><b>Read-only preview:</b> she checks it and changes it through the chat or Edit in form.</figcaption></div>
+<div><div class="pan"><button type="button" class="zb" aria-label="View full size"><img src="images/a7512d0ceaa411d767aa8fae2fc144ff.jpg" alt="The New request form fills in beside the chat as the requester answers"></button></div><figcaption class="cap"><b>Live form:</b> fills in as she answers, editable at any time. The real question is how much control she keeps.</figcaption></div>
+</div>
+</div>
+</div>
+
+<section class="sec" id="vision">
+<div class="lab"><p class="m" style="margin:0">Vision · Next</p></div>
+<div class="body">
+<h2 class="h2">Procurement inside Tipalti AI</h2>
+<p>Intake AI is the first slice of Tipalti AI, the company’s AI assistant: the same patterns, scoped to one request. Next, procurement becomes one of the assistant’s skills, open anywhere in the product, that remembers past requests so each new one starts with context.</p>
+</div>
+</section>
+<div class="fr mg" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #111111;margin-top:40px">
+<div style="padding:20px 20px 0 0"><p class="m" style="margin:0;color:#111111">Request</p><p style="margin:10px 0 0;font-size:16px;line-height:1.45">“I need 25 design licenses for Q1.” Drafts it and routes it to the right type.</p></div>
+<div class="mb" style="padding:20px 20px 0;border-left:1px solid #E2E2E2"><p class="m" style="margin:0;color:#111111">Track</p><p style="margin:10px 0 0;font-size:16px;line-height:1.45">“Where’s my workshop request?” Status, who it waits on, what’s next.</p></div>
+<div class="mb" style="padding:20px 20px 0;border-left:1px solid #E2E2E2"><p class="m" style="margin:0;color:#111111">Ask</p><p style="margin:10px 0 0;font-size:16px;line-height:1.45">“How much is left on this PO?” Budget, PO balance and policy, with the source.</p></div>
+<div class="mb" style="padding:20px 0 0 20px;border-left:1px solid #E2E2E2"><p class="m" style="margin:0;color:#111111">Fix</p><p style="margin:10px 0 0;font-size:16px;line-height:1.45">“Why was it rejected?” Explains, then helps update and resubmit.</p></div>
+</div>
+<figure class="fr mg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/492757cb88e848abd16dd693205e2dbe.png" alt="Tipalti AI chat: a draft card with title, vendor and dates, an Over the Q4 Hotels budget by EUR 320.00 warning, total, Open draft, and suggestions Looks right and Change something" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><b>The request stays in the chat:</b> a draft card with the budget flag, to confirm or change without leaving.</figcaption></div>
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/cd5229186eca0f3d5e2064c9ea30a564.png" alt="Priya writes Lea is local, no room for her. The agent removes the room, notes the new total is within budget, then asks Which Sam Patel is traveling" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><b>Change it in plain words:</b> one message removes a room and clears the budget flag.</figcaption></div>
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/fa65a24229ac2c85b8e016be7b7d0d7f.jpg" alt="The New request form filled in by the agent with a Procurement Agent banner and the overage flagged, the chat beside it with a Ready to submit card" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><b>Review beside the chat:</b> the familiar form next to the conversation, submit from either side.</figcaption></div>
+<div><div class="pan" style="aspect-ratio:16 / 10;box-sizing:border-box;"><button type="button" class="zb" aria-label="View full size" style="height:100%;display:flex;align-items:center;justify-content:center"><img src="images/0f66aba0bb7d765608cb82c022259db3.png" alt="The submitted request, Pending approval, with the chat beside it: Submitted Request-20431 for EUR 1,890.00, going to Helen Carter then Finance" style="width:auto;height:auto;max-width:100%;max-height:100%"></button></div><figcaption class="cap"><b>It stays after submit:</b> who it’s going to and what’s next. This is where Track and Ask begin.</figcaption></div>
+</figure>
+<section class="sec" id="impact">
+<div class="lab"><p class="m" style="margin:0">Impact</p></div>
+<div class="body"><h2 class="h2">Where it stands</h2></div>
+</section>
+<div class="fr mg" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #111111;margin-top:40px">
+<div style="padding:20px 20px 0 0"><p style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:31px;letter-spacing:-.03em">Nov 4</p><p class="mt">Research plan for 8 usability sessions with requesters</p></div>
+<div class="mb" style="padding:20px 20px 0;border-left:1px solid #E2E2E2"><p style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:31px;letter-spacing:-.03em">Nov 9</p><p class="mt">First review of the working agent with PM and engineering</p></div>
+<div class="mb" style="padding:20px 20px 0;border-left:1px solid #E2E2E2"><p style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:31px;letter-spacing:-.03em">Nov 11</p><p class="mt">Flow agreed: AI by default, the form as fallback, starting from New request</p></div>
+<div class="mb" style="padding:20px 0 0 20px;border-left:1px solid #E2E2E2"><p style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:31px;letter-spacing:-.03em">Next</p><p class="mt">Usability sessions with design-partner customers</p></div>
+</div>
+<p class="fr" style="margin-top:28px;font-size:18px;line-height:1.55;max-width:1184px"><b style="font-weight:600">Honest status:</b> nothing is with customers yet, so customer impact isn’t measured. Usability sessions come next.</p>
+
+<section class="sec" id="learned">
+<div class="lab"><p class="m" style="margin:0">Reflection</p></div>
+<div class="body">
+<h2 class="h2">What I learned</h2>
+<p><b style="font-weight:600">Read past the success metric.</b> 79% of AI requests were submitted, but 91% of them were edited by hand first.</p>
+<p><b style="font-weight:600">Trust is the product.</b> The agent can draft but not submit unchecked, so the design work is in making its output easy to check and correct.</p>
+</div>
+</section>
+
+<section aria-label="Keep reading" class="mpt" style="max-width:1280px;margin:0 auto;padding:144px 48px 0;box-sizing:border-box">
+<p class="m" style="margin:0 0 24px">Keep reading</p>
+<div class="mg" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<a href="po-balance-visibility.html" style="text-decoration:none;color:#111111;display:block"><div class="pan" style="padding:20px;background:#FFEDB8"><img src="images/299c9899fead47495fa95b53a3940494.jpg" alt=""></div><p style="margin:16px 0 0;font-family:'Funnel Display',sans-serif;font-weight:750;font-size:25px;letter-spacing:-.02em">PO balance visibility</p><p class="mt">Billed vs. total, right in the PO list</p></a>
+<a href="send-back-to-requester.html" style="text-decoration:none;color:#111111;display:block"><div class="pan" style="padding:20px;background:#D3F0DC"><img src="images/a27b408f48fe49ad16e5b020f25764bb.jpg" alt=""></div><p style="margin:16px 0 0;font-family:'Funnel Display',sans-serif;font-weight:750;font-size:25px;letter-spacing:-.02em">Send back to requester</p><p class="mt">Ask for changes instead of rejecting</p></a>
+<a href="replace-approver.html" style="text-decoration:none;color:#111111;display:block"><div class="pan" style="padding:20px;background:#F2F2F2"><img src="images/80f82bcce8b4437c3adafafeb6f00d28.png" alt=""></div><p style="margin:16px 0 0;font-family:'Funnel Display',sans-serif;font-weight:750;font-size:25px;letter-spacing:-.02em">Replace approver</p><p class="mt">Unstick a request in one audited step</p></a>
+</div>
+</section>
+
+<div role="dialog" id="lb" hidden aria-modal="true" aria-label="Full-size image" style="position:fixed;inset:0;z-index:50;background:rgba(17,17,17,.92);display:flex;align-items:center;justify-content:center;padding:56px 24px 24px;box-sizing:border-box;cursor:zoom-out;animation:lbIn .25s ease both">
+<button type="button" aria-label="Close" style="position:absolute;top:12px;right:16px;min-width:44px;min-height:44px;border:0;border-radius:2px;background:#FFFFFF;color:#111111;font-family:'Host Grotesk',sans-serif;font-size:12.8px;letter-spacing:.1em;text-transform:none;padding:0 16px;cursor:pointer">Close ✕</button>
+<img src="" alt="" style="display:block;max-width:min(1600px,96vw);max-height:calc(100vh - 96px);width:auto;height:auto;border-radius:6px;box-shadow:0 24px 64px rgba(0,0,0,.45);animation:lbImg .35s cubic-bezier(.2,.7,.2,1) both">
+</div>
+</div>
+</div>
+<script>
+(function(){
+var lb=document.getElementById('lb');
+function openLb(img){if(!lb)return;var i=lb.querySelector('img');i.src=img.getAttribute('src');i.alt=img.getAttribute('alt')||'';lb.hidden=false;lb.querySelector('button').focus();}
+function closeLb(){if(lb)lb.hidden=true;}
+document.querySelectorAll('button.zb').forEach(function(b){b.addEventListener('click',function(){var img=b.querySelector('img');if(img)openLb(img);});});
+if(lb){lb.addEventListener('click',closeLb);document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});}
+var t=document.getElementById('moreBtn'),m=document.getElementById('moreBox');
+if(t&&m){t.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;t.setAttribute('aria-expanded',o?'true':'false');t.textContent=o?'Hide the variants':'Show the variants we\u2019re testing';});}
+try{var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('video').forEach(function(v){v.muted=true;v.playsInline=true;if(reduce){v.removeAttribute('autoplay');v.pause();}else{var p=v.play();if(p&&p.catch)p.catch(function(){});}});}catch(e){}
+})();
+</script>
+</body>
+</html>
