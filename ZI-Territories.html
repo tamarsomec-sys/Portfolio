@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>@layer{@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-iteration-count:1!important;animation-timing-function:step-start!important;animation-timing-function:linear(0, 1 0.01%, 1)!important;}}:root[data-reduce-motion=true],:root[data-reduce-motion=true] *,:root[data-reduce-motion=true] *::before,:root[data-reduce-motion=true] *::after{animation-iteration-count:1!important;animation-timing-function:step-start!important;animation-timing-function:linear(0, 1 0.01%, 1)!important;}}</style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Designing sales alignment — Tamar Somech</title><style>@layer{@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-iteration-count:1!important;animation-timing-function:step-start!important;animation-timing-function:linear(0, 1 0.01%, 1)!important;}}:root[data-reduce-motion=true],:root[data-reduce-motion=true] *,:root[data-reduce-motion=true] *::before,:root[data-reduce-motion=true] *::after{animation-iteration-count:1!important;animation-timing-function:step-start!important;animation-timing-function:linear(0, 1 0.01%, 1)!important;}}</style>
 
 
 <meta charset="utf-8">
-<title>Designing sales alignment — Tamar Somech</title>
+
 <base href="ZI-Territories.html">
 
 
@@ -71,7 +71,9 @@ tamar somech
 document.querySelectorAll('button.more').forEach(function(b){
   var box=b.parentElement&&b.parentElement.nextElementSibling; if(!box) return;
   var lab=b.querySelector('span')||b;
-  function set(open){ box.style.display=open?'':'none'; b.setAttribute('aria-expanded',open?'true':'false'); lab.textContent=open?'Hide the variants':'Show the variants we’re testing'; }
+  var vis=/vision/i.test(lab.textContent);
+  var showT=vis?'Show the vision screens':'Show the variants we’re testing', hideT=vis?'Hide the vision screens':'Hide the variants';
+  function set(open){ box.style.display=open?'':'none'; b.setAttribute('aria-expanded',open?'true':'false'); lab.textContent=open?hideT:showT; }
   set(false); b.addEventListener('click',function(){ set(box.style.display==='none'); });
 });
 
