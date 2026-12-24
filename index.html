@@ -79,6 +79,22 @@ section:has(>.hero-grid){padding:12px 12px 0!important}
 [style*="font-size:22px"],[style*="font-size: 22px"]{font-size:24px!important}
 .pipsub{display:block}.pipsub i{display:none}
 }
+</style><style>/* hero fills first screen */
+@media (min-width:901px){
+[style*="max-width:1280px"],[style*="max-width: 1280px"]{max-width:max(1280px,min(84vw,1760px))!important}
+section>.hero-grid{min-height:min(100vh - 126px,62vw,1200px);min-height:min(100svh - 126px,62vw,1200px);padding:clamp(56px,4.4vw,96px)!important}
+section>.hero-grid>div:first-child{gap:clamp(24px,1.7vw,36px)!important}
+section>.hero-grid h1[style]{font-size:max(min(8vw,120px),min(7.4vw,160px))!important}
+section>.hero-grid h1+p[style]{font-size:clamp(24px,1.6vw,34px)!important}
+section>.hero-grid>div:first-child>p[style*="uppercase"],section>.hero-grid>div:first-child>p:last-child,section>.hero-grid .pipcap[style]{font-size:clamp(16px,1vw,21px)!important}
+section>.hero-grid a.lift[style]{font-size:clamp(18px,1.15vw,23px)!important;min-height:clamp(52px,3.4vw,68px)!important;padding:0 clamp(24px,1.6vw,34px)!important}
+section>.hero-grid canvas[style]{width:clamp(400px,min(32vw,52vh),680px)!important;height:auto!important;aspect-ratio:1}
+}
+@media (min-width:1700px){
+.work-row .wt[style]{font-size:46px!important}
+.work-row .wt+p[style]{font-size:23px!important}
+.work-row .wt+p+p[style]{font-size:20px!important}
+}
 </style><style>/* phone type scale */
 @media (max-width:600px) and (pointer:coarse){
 [style*="font-size:19px"],[style*="font-size: 19px"],[style*="font-size:18px"],[style*="font-size: 18px"],.body,.msub{font-size:16px!important;line-height:1.55!important}
@@ -342,7 +358,7 @@ function pipLive(el, mood, size) {
   var cvs=document.querySelectorAll('canvas'); var cv=cvs[0], heart=cvs[1];
   if(heart) try{ pipLive(heart,'heart',300);}catch(e){}
   if(!cv) return;
-  var W=400,H=400,R=150,dpr=window.devicePixelRatio||1; cv.width=W*dpr; cv.height=H*dpr;
+  var W=400,H=400,R=150,dpr=(window.devicePixelRatio||1)*1.5; cv.width=W*dpr; cv.height=H*dpr;
   var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
   var ps=pipMake(140),introT=9,t=0,look={x:0,y:0},blink=0,blinkT=0,nextBlink=2.5,ptr=null,mi=0,raf=0;
   var label=Array.prototype.find.call(document.querySelectorAll('p'),function(p){return /^(PIP|Meet Pip) · /.test(p.textContent);});
