@@ -65,20 +65,6 @@ header nav a:last-child{padding:0 8px!important}
 section:has(>.hero-grid){padding:12px 12px 0!important}
 .mph{margin:12px 12px 0!important;padding:32px 20px 28px!important;box-sizing:border-box}
 }
-</style><style>/* home desktop type */
-@media (min-width:601px){
-[style*="font-size:12px"],[style*="font-size: 12px"]{font-size:15px!important}
-[style*="font-size:13px"],[style*="font-size: 13px"]{font-size:16px!important}
-[style*="font-size:14px"],[style*="font-size: 14px"]{font-size:17px!important}
-[style*="font-size:15px"],[style*="font-size: 15px"]{font-size:16px!important}
-[style*="font-size:16px"],[style*="font-size: 16px"]{font-size:18px!important}
-[style*="font-size:17px"],[style*="font-size: 17px"]{font-size:18px!important}
-[style*="font-size:18px"],[style*="font-size: 18px"]{font-size:20px!important}
-[style*="font-size:19px"],[style*="font-size: 19px"]{font-size:20px!important}
-[style*="font-size:20px"],[style*="font-size: 20px"]{font-size:24px!important}
-[style*="font-size:22px"],[style*="font-size: 22px"]{font-size:24px!important}
-.pipsub{display:block}.pipsub i{display:none}
-}
 </style><style>/* hero fills first screen */
 @media (min-width:901px){
 [style*="max-width:1280px"],[style*="max-width: 1280px"]{max-width:max(1280px,min(84vw,1400px))!important}
@@ -87,7 +73,7 @@ section>.hero-grid{min-height:min(100vh - 126px,62vw,839px);min-height:min(100sv
 section>.hero-grid h1[style]{font-size:min(8vw,124px)!important}
 section>.hero-grid canvas[style]{width:clamp(400px,min(28vw,50vh),460px)!important;height:auto!important;aspect-ratio:1}
 }
-@media (max-width:900px){section>.hero-grid{height:auto!important}}
+@media (max-width:900px){section>.hero-grid{height:auto!important;width:auto!important}}
 </style><style>/* phone type scale */
 @media (max-width:600px) and (pointer:coarse){
 [style*="font-size:19px"],[style*="font-size: 19px"],[style*="font-size:18px"],[style*="font-size: 18px"],.body,.msub{font-size:16px!important;line-height:1.55!important}
@@ -146,7 +132,10 @@ header>div{position:relative}
 .pipcap,.pipcap[style]{font-family:'Wix Madefor Text',sans-serif!important;font-size:16px!important;font-weight:700;line-height:1.35!important;color:#15140F!important}
 .pipsub{display:block;font-size:15px;font-weight:400;color:#5B5535}
 .pipsub i{display:none}
-.hero-grid canvas~div{margin-top:14px!important}
+.hero-grid canvas~div[role=group]{display:none!important}
+.hero-grid>div:first-child a[href="#about"]{display:none!important}
+section>.hero-grid canvas{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 150ms ease-out}
+section>.hero-grid canvas:active{transform:scale(.96)}
 footer canvas{width:200px!important;height:200px!important}
 .mph{padding:24px 20px 24px!important}
 .mph>.m:first-child{margin-bottom:20px!important}
@@ -157,6 +146,20 @@ footer canvas{width:200px!important;height:200px!important}
 .cs-hero>p:first-child{margin-bottom:20px!important}
 .cs-hero>h1+p{margin-top:18px!important}
 .cs-meta{margin-top:28px!important;gap:16px!important}
+}
+</style><style>/* home desktop type */
+@media (min-width:601px){
+[style*="font-size:12px"],[style*="font-size: 12px"]{font-size:15px!important}
+[style*="font-size:13px"],[style*="font-size: 13px"]{font-size:16px!important}
+[style*="font-size:14px"],[style*="font-size: 14px"]{font-size:17px!important}
+[style*="font-size:15px"],[style*="font-size: 15px"]{font-size:16px!important}
+[style*="font-size:16px"],[style*="font-size: 16px"]{font-size:18px!important}
+[style*="font-size:17px"],[style*="font-size: 17px"]{font-size:18px!important}
+[style*="font-size:18px"],[style*="font-size: 18px"]{font-size:20px!important}
+[style*="font-size:19px"],[style*="font-size: 19px"]{font-size:20px!important}
+[style*="font-size:20px"],[style*="font-size: 20px"]{font-size:24px!important}
+[style*="font-size:22px"],[style*="font-size: 22px"]{font-size:24px!important}
+.pipsub{display:block}.pipsub i{display:none}
 }
 </style><style>.bmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.bmi{padding-top:20px;border-top:1.5px solid #15140F}@media (max-width:900px){.bmg{grid-template-columns:minmax(0,1fr);gap:28px}}</style></head>
 <body>
@@ -363,6 +366,7 @@ function pipLive(el, mood, size) {
     btns.forEach(function(b,j){ b.setAttribute('aria-pressed', j===i?'true':'false'); b.style.borderColor= j===i?'#FFF1A8':'#15140F'; });
     if(reduce) drawStatic(); }
   btns.forEach(function(b,i){ b.addEventListener('click',function(){setMood(i);}); });
+  if(PIP_SM){ var nextMood=function(){ setMood((mi+1)%PIP_MOODS.length); }; cv.setAttribute('role','button'); cv.setAttribute('tabindex','0'); cv.setAttribute('aria-label','Pip, a small character made of stickers and dots. Tap to change mood'); cv.addEventListener('click',nextMood); cv.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); nextMood(); } }); if(label) label.setAttribute('aria-live','polite'); }
   function step(dt){
     t+=dt; if(introT<9) introT+=dt; var md=mood(), n=ps.length;
     for(var i=0;i<n;i++){ var p=ps[i], tg=pipTarget(p,i,n,md,R,t);
