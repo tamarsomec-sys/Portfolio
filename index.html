@@ -150,7 +150,7 @@ section>.hero-grid canvas:active{transform:scale(.96)}
 footer#contact{padding:88px 12px 32px!important}
 footer>.hero-grid{padding:20px 24px 24px!important;gap:12px!important}
 footer>.hero-grid>div:last-child{order:-1;justify-content:flex-start!important}
-footer>.hero-grid>div:last-child canvas{width:200px!important;height:200px!important;margin:-20px 0 -12px -26px!important}
+footer>.hero-grid>div:last-child canvas{width:200px!important;height:200px!important;margin:-8px 0 -10px -22px!important}
 footer>.hero-grid>div:first-child{gap:14px!important;align-items:stretch!important}
 footer h2,footer h2[style]{font-size:min(80px,20.5vw)!important;line-height:.86!important}
 footer>.hero-grid h2~nav{order:2}
@@ -267,6 +267,7 @@ function pipMake(n) {
 }
 function pipTarget(p, i, n, mood, R, t) {
   if (PIP_SM) return pipTargetSm(p, i, n, mood, R, t);
+  if (mood === 'ring') { var RN = [16, 22, 28, 34, 40], g = 0, q = i; while (g < 4 && q >= RN[g]) { q -= RN[g]; g++; } var ra = q / RN[g] * Math.PI * 2 + g * 0.35 + t * 0.09 * (g % 2 ? -1 : 1), rd = R * (0.44 + 0.14 * g); return [Math.cos(ra) * rd, Math.sin(ra) * rd, ra + Math.PI / 2]; }
   if (mood === 'puzzle') { var S = R * 1.6, c = S / 12; return [-S / 2 + (p.cell[0] + 0.5) * c, -S / 2 + (p.cell[1] + 0.5) * c, 0]; }
   if (mood === 'shake') { var k = (i + 0.5) / n, rr = R * 0.95 * Math.sqrt(k), ang = i * 2.39996 + t * (2.4 - 1.8 * k); return [Math.cos(ang) * rr, Math.sin(ang) * rr, ang]; }
   if (mood === 'heart') {
@@ -377,7 +378,7 @@ function pipLive(el, mood, size) {
 
 (function(){
   var cvs=document.querySelectorAll('canvas'); var cv=cvs[0], heart=cvs[1];
-  if(heart) try{ pipLive(heart,'heart',300);}catch(e){}
+  if(heart) try{ if(PIP_TAP) heart.setAttribute('aria-label','Pip, with every piece in a neat circle'); pipLive(heart,PIP_TAP?'ring':'heart',300);}catch(e){}
   if(!cv) return;
   var W=400,H=400,R=150,dpr=(window.devicePixelRatio||1)*1.5; cv.width=W*dpr; cv.height=H*dpr;
   var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
