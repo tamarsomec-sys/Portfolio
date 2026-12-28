@@ -267,19 +267,17 @@ a.nxc{display:flex;flex-direction:column;box-sizing:border-box;padding:14px 14px
 @media (min-width:901px){
 section.nxw{position:relative;padding:136px 48px 0}
 .nxw::before{content:"";position:absolute;left:48px;right:48px;top:72px;border-top:1px solid #CFC7A6}
-.nxb{display:grid;grid-template-columns:220px minmax(0,1024px);gap:24px 48px;align-items:start;background:none;border-radius:0;padding:0}
-.nxt{flex-direction:column;align-items:flex-start;gap:4px;margin:0}
-.nxt h2{font-family:'DM Mono',monospace;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:.04em}
-.nxa{font-size:16px}
-.nxg{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-a.nxc{padding:28px;border-radius:24px}
-a.nxc:nth-child(n+3){display:none}
-.nxc b{order:1;margin:0 0 6px;font-size:26px}
-.nxc .nxs{order:2;margin:0 0 22px;font-size:16px}
-.nxi{order:3;margin-top:auto;border-radius:12px}
-.nxc::after{content:"View case \2192";order:4;margin-top:20px;font-family:"Wix Madefor Text",sans-serif;font-weight:600;font-size:16px}
+.nxb{background:none;border-radius:0;padding:0}
+.nxt{align-items:center;margin:0 0 28px}
+.nxt h2{font-size:32px;letter-spacing:-.03em}
+.nxg{gap:32px}
+a.nxc{padding:0;border:0;border-radius:20px;background:none}
+.nxi{aspect-ratio:16/9;padding:22px 0 0 22px;border:0;border-radius:20px;background:#F2EDDC;transition:background .2s}
+.nxi img{height:auto!important;aspect-ratio:16/9;border-radius:10px 0 0 0!important;box-shadow:0 0 0 1.5px #15140F!important}
+.nxc:hover .nxi{background:#FFF1A8}
+.nxc b{margin:18px 0 4px;font-size:22px}
+.nxc .nxs{margin:0;font-size:16px}
 }
-@media (min-width:901px) and (max-width:1100px){.nxb{grid-template-columns:minmax(0,1fr)}.nxt{flex-direction:row;align-items:center}}
 @media (max-width:900px){
 .nxw{padding:88px 24px 0}
 .nxb{border-radius:24px;padding:36px 16px 20px}
